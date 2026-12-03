@@ -356,7 +356,7 @@ diz o que é.
 - quando os campos dependem de `Get $get`, a closure fica no `->schema()` da Section e devolve o `Schema` lazy; a
   closure dentro do `Schema::make()->components()` não recebe o `Get`
 - para testar o conteúdo lazy, carregue o schema antes:
-  `Livewire::test(CreateRole::class)->call('loadDeferredSchema', 'form.permissions')->call('$refresh')->assertSee(...)`
+  `Livewire::test(CreateRole::class)->call('loadLazySchema', 'form.permissions')->call('$refresh')->assertSee(...)`
 
 @boostsnippet('Example content of a lazy loaded section with dynamic fields', 'php')
 Section::make(__('Additional fields'))
