@@ -29,6 +29,8 @@ final class VideoUploadWithAutomaticallyResize
             directory: $directory,
             fileNameField: $fileNameField,
         )
+            ->downloadable()
+            ->openable()
             ->acceptedFileTypes([
                 'video/mp4',
             ])

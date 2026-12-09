@@ -72,6 +72,13 @@ it('shows the dimensions of the video in the label', function (): void {
         ->assertSee('Max. 480x480');
 });
 
+it('lets the video be downloaded and opened in a new tab, like the images', function (): void {
+    $video = VideoUploadWithAutomaticallyResize::make(name: 'video', directory: 'banner/video');
+
+    expect($video->isDownloadable())->toBeTrue()
+        ->and($video->isOpenable())->toBeTrue();
+});
+
 it('queues the conversion of the uploaded video with the dimensions and the mute of the field', function (): void {
     Storage::fake('public');
     Queue::fake([OptimizeVideo::class]);
