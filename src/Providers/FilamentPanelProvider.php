@@ -14,6 +14,7 @@ use Agenciafmd\Admix\Resources\Auth\Pages\EditProfile;
 use Agenciafmd\Admix\Resources\Auth\Pages\Login;
 use Agenciafmd\Admix\Resources\Organizations\Pages\RegisterOrganization;
 use Agenciafmd\Support\Jobs\OptimizeImage;
+use Croustibat\FilamentJobsMonitor\FilamentJobsMonitorPlugin;
 use Filament\Contracts\Plugin;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
@@ -108,6 +109,7 @@ final class FilamentPanelProvider extends PanelProvider
                 in: __DIR__ . '/../Resources',
                 for: 'Agenciafmd\Admix\Resources',
             )
+            ->plugin(FilamentJobsMonitorPlugin::make())
             ->plugins(collect(config()->array('filament-admix.plugins', []))
                 ->filter(static fn (mixed $plugin): bool => is_string($plugin) && class_exists($plugin))
                 ->map(static fn (string $plugin): ?Plugin => ($instance = new $plugin()) instanceof Plugin ? $instance : null)

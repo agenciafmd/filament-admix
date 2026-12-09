@@ -35,7 +35,6 @@ final class CommandServiceProvider extends ServiceProvider
 
             if (config()->boolean('filament-admix.queue.enabled') && (config()->string('queue.default') !== 'sync')) {
                 $schedule->command('queue:work --tries=3 --delay=5 --timeout=60 --max-time=600 --queue=high,default,low')
-                    ->name(now()->format('H:i') . ' Rotina de processamento de fila')
                     ->runInBackground()
                     ->withoutOverlapping(15)
                     ->everyMinute();
@@ -68,6 +67,9 @@ final class CommandServiceProvider extends ServiceProvider
                 ->withoutOverlapping()
                 ->dailyAt("04:{$minutes}");
             $schedule->command('audit:prune')
+                ->withoutOverlapping()
+                ->dailyAt("03:{$minutes}");
+            $schedule->command('filament-jobs-monitor:prune')
                 ->withoutOverlapping()
                 ->dailyAt("03:{$minutes}");
             $schedule->command('model:prune', [
