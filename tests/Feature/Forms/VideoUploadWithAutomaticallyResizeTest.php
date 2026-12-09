@@ -79,6 +79,12 @@ it('lets the video be downloaded and opened in a new tab, like the images', func
         ->and($video->isOpenable())->toBeTrue();
 });
 
+it('shows the preview of the video with a fixed height, like the images', function (): void {
+    $video = VideoUploadWithAutomaticallyResize::make(name: 'video', directory: 'banner/video');
+
+    expect($video->getImagePreviewHeight())->toBe('256');
+});
+
 it('queues the conversion of the uploaded video with the dimensions and the mute of the field', function (): void {
     Storage::fake('public');
     Queue::fake([OptimizeVideo::class]);

@@ -31,6 +31,7 @@ final class VideoUploadWithAutomaticallyResize
         )
             ->downloadable()
             ->openable()
+            ->imagePreviewHeight('256')
             ->acceptedFileTypes([
                 'video/mp4',
             ])
