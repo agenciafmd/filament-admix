@@ -72,6 +72,9 @@ final class CommandServiceProvider extends ServiceProvider
             $schedule->command('filament-jobs-monitor:prune')
                 ->withoutOverlapping()
                 ->dailyAt("03:{$minutes}");
+            $schedule->command('queue:prune-failed --hours=720')
+                ->withoutOverlapping()
+                ->dailyAt("03:{$minutes}");
             $schedule->command('model:prune', [
                 '--model' => [
                     User::class,
