@@ -45,6 +45,7 @@ final class AdmixServiceProvider extends ServiceProvider
             __DIR__ . '/../../resources/theme/svg' => resource_path('filament/filament-admix/svg'),
             __DIR__ . '/../../resources/theme/vite.admix.config.js' => base_path('vite.admix.config.js'),
             __DIR__ . '/../../lang/pt_BR/icon-picker.php' => base_path('lang/vendor/filament-icon-picker/pt_BR/icon-picker.php'),
+            __DIR__ . '/../../lang/pt_BR/filament-jobs-monitor.php' => base_path('lang/vendor/filament-jobs-monitor/pt_BR/translations.php'),
         ], 'filament-admix:theme');
     }
 

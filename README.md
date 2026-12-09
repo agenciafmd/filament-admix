@@ -194,6 +194,7 @@ Os arquivos publicados serão:
 /resources/filament/filament-admix/svg/favicon.svg
 /resources/filament/filament-admix/svg/logo.svg
 /lang/vendor/filament-icon-picker/pt_BR/icon-picker.php
+/lang/vendor/filament-jobs-monitor/pt_BR/translations.php
 /vite.admix.config.js
 ```
 
