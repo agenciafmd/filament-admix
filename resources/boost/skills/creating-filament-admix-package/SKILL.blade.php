@@ -785,6 +785,23 @@ final class ArticlesPlugin implements Plugin
 }
 @endboostsnippet
 
+O plugin é registrado no painel pelo `composer.json` do pacote, em `extra.laravel.filament-admix-plugins`, ao lado dos
+`providers`; não é preciso adicioná-lo em `config/filament-admix.php`:
+
+@boostsnippet('Example of the plugin declaration in composer.json', 'json')
+"extra": {
+    "laravel": {
+        "providers": [
+            "Agenciafmd\\Articles\\Providers\\ArticleServiceProvider",
+            "Agenciafmd\\Articles\\Providers\\CommandServiceProvider"
+        ],
+        "filament-admix-plugins": [
+            "Agenciafmd\\Articles\\ArticlesPlugin"
+        ]
+    }
+}
+@endboostsnippet
+
 ## /tests/Feature
 
 Os testes do pacote ficam dentro do próprio pacote, espelhando o caminho da classe em `/src` (ex.:

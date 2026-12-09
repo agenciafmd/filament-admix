@@ -91,17 +91,34 @@ Também são agendados o `auth:clear-resets` (a cada 15 minutos), o `clockwork:c
 
 ## Registrando plugins
 
-Os pacotes `filament-*` são ativados pela chave `plugins` em `config/filament-admix.php`. Cada item é a classe de um `Filament\Contracts\Plugin`; classes inexistentes são ignoradas.
+Os pacotes `filament-*` registram o próprio plugin no painel: basta instalar o pacote. Cada um declara a classe do seu `Filament\Contracts\Plugin` em `extra.laravel.filament-admix-plugins` do `composer.json`, ao lado dos `providers`, e o Admix lê essa lista do cache do `package:discover`.
+
+```json
+"extra": {
+    "laravel": {
+        "providers": [
+            "Agenciafmd\\Articles\\Providers\\ArticleServiceProvider"
+        ],
+        "filament-admix-plugins": [
+            "Agenciafmd\\Articles\\ArticlesPlugin"
+        ]
+    }
+}
+```
+
+Plugins que não vêm de um pacote, como os do próprio projeto, entram pela chave `plugins` em `config/filament-admix.php`. Classes inexistentes são ignoradas, e um plugin presente nas duas listas é registrado uma vez só.
 
 ```php
-use Agenciafmd\Articles\ArticlesPlugin;
+use App\Filament\ReportsPlugin;
 
 return [
     'plugins' => [
-        ArticlesPlugin::class,
+        ReportsPlugin::class,
     ],
 ];
 ```
+
+Para desligar um pacote inteiro, provider e plugin, use o `dont-discover` do `composer.json` do projeto.
 
 ## Configuração
 
@@ -133,7 +150,7 @@ return [
 | `schedule.minutes` | derivado do `APP_NAME` | Minuto (`00`–`59`) usado nos agendamentos do Admix e dos pacotes, para não concentrar tudo no mesmo horário entre projetos. |
 | `timestamp.format` | `d/m/Y H:i:s` | Formato de data/hora exibido no painel. |
 | `auto_login` | `true` | Só em `local`: um e-mail faz login com aquele usuário; `true` faz login com o primeiro administrador ativo; `false` desliga. |
-| `plugins` | `[]` | Plugins registrados no painel. |
+| `plugins` | `[]` | Plugins extras do painel, além dos descobertos nos pacotes instalados. |
 | `colors` | `['primary' => Color::Slate]` | Cores do painel. |
 | `font` | `Ubuntu Sans` | Fonte do painel. |
 

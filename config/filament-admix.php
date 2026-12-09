@@ -57,8 +57,12 @@ return [
      * Host of the panel (ex.: app.landingbox.com.br). Empty, the panel answers on every host.
      */
     'domain' => env('ADMIX_DOMAIN'),
+    /*
+     * Extra plugins of the panel. Installed packages that declare their plugin in
+     * extra.laravel.filament-admix-plugins of their composer.json are registered automatically.
+     */
     'plugins' => [
-        //        ArticlesPlugin::class,
+        //
     ],
     'colors' => [
         'primary' => Color::Slate,

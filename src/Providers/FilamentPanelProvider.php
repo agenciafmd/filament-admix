@@ -48,6 +48,7 @@ use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Foundation\PackageManifest;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
@@ -110,11 +111,7 @@ final class FilamentPanelProvider extends PanelProvider
                 for: 'Agenciafmd\Admix\Resources',
             )
             ->plugin(FilamentJobsMonitorPlugin::make())
-            ->plugins(collect(config()->array('filament-admix.plugins', []))
-                ->filter(static fn (mixed $plugin): bool => is_string($plugin) && class_exists($plugin))
-                ->map(static fn (string $plugin): ?Plugin => ($instance = new $plugin()) instanceof Plugin ? $instance : null)
-                ->filter()
-                ->all())
+            ->plugins($this->plugins())
             ->pages([
                 Dashboard::class,
             ])
@@ -156,6 +153,25 @@ final class FilamentPanelProvider extends PanelProvider
                     'register' => RegisterOrganization::modalAction(...),
                 ]))
             ->viteTheme('resources/filament/filament-admix/css/theme.css', 'filament-admix');
+    }
+
+    /**
+     * Plugins do painel: os de `filament-admix.plugins` e os que os pacotes instalados declaram em
+     * `extra.laravel.filament-admix-plugins` do composer.json, lidos do cache do `package:discover`.
+     * Classes inexistentes ou que não são `Plugin` são ignoradas.
+     *
+     * @return list<Plugin>
+     */
+    private function plugins(): array
+    {
+        return collect(config()->array('filament-admix.plugins', []))
+            ->merge(resolve(PackageManifest::class)->config('filament-admix-plugins'))
+            ->filter(static fn (mixed $plugin): bool => is_string($plugin) && class_exists($plugin))
+            ->unique()
+            ->map(static fn (string $plugin): ?Plugin => ($instance = new $plugin()) instanceof Plugin ? $instance : null)
+            ->filter()
+            ->values()
+            ->all();
     }
 
     private function bootDefaultTableConfigs(): void

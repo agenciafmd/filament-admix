@@ -9,7 +9,7 @@ metadata:
 # Grupos e permissões do Admix
 
 O controle de acesso do painel é **automático**: um pacote novo não precisa de config, Policy nem AuthServiceProvider.
-Basta o Plugin estar em `config/filament-admix.php` (`plugins`): as permissões de cada Resource aparecem no formulário
+Basta o Plugin estar registrado no painel (declarado em `extra.laravel.filament-admix-plugins` do `composer.json` do pacote, ou em `config/filament-admix.php` → `plugins`): as permissões de cada Resource aparecem no formulário
 de Grupos (`RoleResource`) e já passam a valer em navegação, páginas, actions e bulk actions.
 
 ## Modelo de dados
