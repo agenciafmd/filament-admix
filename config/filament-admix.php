@@ -54,7 +54,7 @@ return [
         ],
     ],
     /*
-     * Host of the panel (ex.: app.landingflow.com.br). Empty, the panel answers on every host.
+     * Host of the panel (ex.: app.landingbox.com.br). Empty, the panel answers on every host.
      */
     'domain' => env('ADMIX_DOMAIN'),
     'plugins' => [
