@@ -6,6 +6,7 @@ namespace Agenciafmd\Admix\Tests\Feature\Resources\Actions;
 
 use Agenciafmd\Admix\Resources\Actions\SpreadsheetImportAction;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use OpenSpout\Common\Entity\Row;
@@ -35,7 +36,7 @@ function spreadsheetContent(string $extension): string
     $writer->close();
 
     $content = (string) file_get_contents($spreadsheetPath);
-    unlink($spreadsheetPath);
+    File::delete($spreadsheetPath);
 
     return $content;
 }

@@ -7,6 +7,7 @@ namespace Agenciafmd\Admix\Resources\Actions;
 use DateTimeInterface;
 use Filament\Actions\ImportAction;
 use Filament\Forms\Components\FileUpload;
+use Illuminate\Support\Facades\File;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use OpenSpout\Reader\ODS\Reader as OdsReader;
 use OpenSpout\Reader\XLSX\Reader as XlsxReader;
@@ -57,7 +58,7 @@ final class SpreadsheetImportAction extends ImportAction
      * @return resource|false
      */
     #[Override]
-    public function getUploadedFileStream(TemporaryUploadedFile $file)
+    public function getUploadedFileStream(TemporaryUploadedFile $file): mixed
     {
         $extension = str($file->getClientOriginalExtension())->lower()->toString();
 
@@ -85,7 +86,7 @@ final class SpreadsheetImportAction extends ImportAction
     /**
      * @return resource|false
      */
-    private function convertToCsv(TemporaryUploadedFile $file, string $extension)
+    private function convertToCsv(TemporaryUploadedFile $file, string $extension): mixed
     {
         $spreadsheetStream = $file->readStream();
 
@@ -111,7 +112,7 @@ final class SpreadsheetImportAction extends ImportAction
             }
         } finally {
             $reader->close();
-            unlink($spreadsheetPath);
+            File::delete($spreadsheetPath);
         }
 
         rewind($csvStream);
