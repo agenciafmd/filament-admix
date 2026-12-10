@@ -34,6 +34,12 @@ Evite reimplementar upload de arquivo/vídeo, seletor de ícone, campo de senha 
 ele, o ícone salvo não resolve no `svg()` do blade-icons. Confira se o projeto tem o set antes de usar o componente; se não
 tiver, use o `IconPicker` do Guava com `->sets(['heroicons', 'tabler'])`.
 
+## Actions
+
+| action                  | namespace                         | descrição                                                                                                                                                         |
+|-------------------------|-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SpreadsheetImportAction | Agenciafmd\Admix\Resources\Actions | `ImportAction` do Filament que aceita, além do csv, planilhas `.xlsx` e `.ods` (a primeira aba é convertida em csv); use no lugar do `ImportAction` com `->importer()` |
+
 ## Traits e concerns
 
 | trait/concern      | namespace                            | descrição                                                                                                                                                                  |

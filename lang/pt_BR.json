@@ -45,5 +45,7 @@
     "Also names the subdomain of the organization.": "Também é o subdomínio da organização.",
     "Impersonate": "Acessar como",
     "You are accessing as :name.": "Você está acessando como :name.",
-    "Back to my account": "Voltar para minha conta"
+    "Back to my account": "Voltar para minha conta",
+    "Import": "Importar",
+    "Upload a CSV, XLSX or ODS file": "Enviar um arquivo CSV, XLSX ou ODS"
 }
